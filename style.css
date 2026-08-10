@@ -1,0 +1,199 @@
+:root {
+  --pink: #ff4d8d;
+  --pink-soft: #ff8ad4;
+  --white: #fff5f8;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #050208;
+  font-family: 'Dancing Script', 'Segoe UI', cursive, sans-serif;
+  overscroll-behavior: none;
+}
+
+#scene {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(120% 95% at 50% 42%, #131a2e 0%, #0b1120 32%, #060a14 62%, #030409 100%);
+}
+
+#scene canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+#vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(100% 100% at 50% 45%, transparent 45%, rgba(0,0,0,0.55) 100%);
+}
+
+/* ---------- overlay ---------- */
+#overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* photo */
+#photo-wrap {
+  opacity: 0;
+  transform: scale(0.55);
+  filter: blur(8px);
+  transition: opacity 1.4s ease, transform 1.6s cubic-bezier(.16,1,.3,1), filter 1.4s ease;
+  margin-bottom: clamp(0.6rem, 2.2vh, 1.4rem);
+}
+
+#photo-wrap.show {
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0);
+}
+
+#photo {
+  width: clamp(130px, 38vmin, 250px);
+  height: clamp(130px, 38vmin, 250px);
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    0 0 0 6px rgba(255, 77, 141, 0.18),
+    0 0 35px rgba(255, 77, 141, 0.65),
+    0 0 90px rgba(255, 120, 180, 0.45);
+  -webkit-user-drag: none;
+}
+
+/* title */
+#title {
+  font-family: 'Great Vibes', 'Dancing Script', cursive;
+  font-weight: 400;
+  font-size: clamp(2.4rem, 10vw, 5rem);
+  line-height: 1.1;
+  color: var(--white);
+  text-align: center;
+  letter-spacing: 1px;
+  padding: 0 6vw;
+  opacity: 0;
+  transform: scale(0.7);
+  text-shadow:
+    0 0 12px rgba(255, 77, 141, 0.95),
+    0 0 30px rgba(255, 77, 141, 0.8),
+    0 0 70px rgba(255, 120, 180, 0.55);
+  transition: opacity 1.3s ease, transform 1.6s cubic-bezier(.16,1,.3,1);
+}
+
+#title.show {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* subtitle */
+#subtitle {
+  margin-top: clamp(0.7rem, 2.5vh, 1.6rem);
+  font-size: clamp(1.1rem, 4.4vw, 1.7rem);
+  font-weight: 500;
+  color: rgba(255, 190, 220, 0.95);
+  text-align: center;
+  letter-spacing: 2px;
+  text-shadow: 0 0 14px rgba(255, 120, 180, 0.7);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 1.4s ease 0.4s, transform 1.4s ease 0.4s;
+}
+
+#subtitle.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- loader ---------- */
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: #050208;
+  transition: opacity 1s ease, visibility 1s ease;
+}
+
+#loader.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loader-heart {
+  font-size: 3rem;
+  color: var(--pink);
+  animation: pulse 1.1s ease-in-out infinite;
+  text-shadow: 0 0 25px rgba(255, 77, 141, 0.9);
+}
+
+.loader-text {
+  color: rgba(255, 190, 220, 0.85);
+  font-size: 1.15rem;
+  letter-spacing: 1px;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+}
+
+/* ---------- restart ---------- */
+#restart {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 6;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 77, 141, 0.12);
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 1.3rem;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1s ease, background 0.3s ease, transform 0.2s ease;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+#restart.show {
+  opacity: 0.85;
+  pointer-events: auto;
+}
+
+#restart:active {
+  transform: scale(0.9);
+  background: rgba(255, 77, 141, 0.35);
+}
+
+@media (min-width: 768px) {
+  #photo { width: 260px; height: 260px; }
+}
